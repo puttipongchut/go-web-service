@@ -16,6 +16,7 @@ func SetupRouter() *gin.Engine {
 	router.GET("/places", controller.GetPlaces)
 	router.GET("/places/:id", controller.GetPlaceByID)
 	router.POST("/places", controller.PostPlace)
+	router.DELETE("/places/:id", controller.DeletePlace)
 
 	return router
 }
