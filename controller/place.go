@@ -28,6 +28,18 @@ func PostPlace(c *gin.Context) {
 	c.IndentedJSON(http.StatusCreated, newPlace)
 }
 
+func DeletePlace(c *gin.Context) {
+	id := c.Param("id")
+	for index, a := range places {
+        if a.ID == id {
+			places = append(places[:index], places[index+1:]...)
+            c.IndentedJSON(http.StatusOK, gin.H{"message": "sucessfully deleted", "place": a})
+            return
+        }
+    }
+	c.IndentedJSON(http.StatusNotFound, gin.H{"message": "place not found"})
+}
+
 func GetPlaceByID(c *gin.Context) {
 	id := c.Param("id")
 
